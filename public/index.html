@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passalong — File and text transfer</title>
+<link rel="stylesheet" href="style.css">
+<header><h1><svg width="32" height="26" viewBox="0 0 32 26" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M1 8H27L21 2M31 18H5L11 24"/></svg>Passalong</h1><span id="status" role="status">Starting…</span><button id="theme">☼ Light mode</button></header>
+<main>
+<div class="grid">
+<section id="pair">
+<h2>Pair a device</h2>
+<p id="hint">Scan with your phone camera to connect.</p>
+<div id="qr"></div>
+<small>Your pairing code</small>
+<output id="code">•••• ••••</output>
+<form><label for="target">Or enter the other device’s code</label>
+<div class="row"><input id="target" inputmode="numeric" placeholder="0000 0000" maxlength="9" required autocomplete="off"><button id="join" disabled>Pair</button></div></form>
+</section>
+<section id="send">
+<h2>Send</h2>
+<label id="drop"><input type="file" id="file" multiple>
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 26V6M11 15l9-9 9 9M5 25v6q0 4 4 4h22q4 0 4-4v-6"/></svg>
+<strong id="choice">Choose files or drop them here</strong><span>Up to 100 MiB per file</span></label>
+<button id="files" hidden disabled>Send files</button>
+<label for="note">Plain text</label>
+<textarea autocomplete="off" spellcheck="false" id="note" placeholder="Paste a link, note or snippet…" maxlength="3000"></textarea>
+<div class="row"><span id="count">0 / 3000</span><button id="message" disabled>Send text</button></div>
+<p id="progress" aria-live="polite">Pair a device to start sending.</p>
+</section>
+</div>
+<section id="history" hidden><div class="row"><h2>Transfers</h2><button id="clear">Clear</button></div><div id="items"></div></section>
+<footer><strong>Direct WebRTC</strong> · Keep both tabs open. Save received files before closing.
+<details><summary>What stays on my device?</summary>Files and text travel over an encrypted connection between browsers. No transfer is uploaded to the website. PeerJS and Google STUN help establish the connection and see network metadata. Clear removes this tab’s transfer history. Downloads, clipboard contents and drafts are separate.</details></footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<script src="app.js"></script>
+</html>
