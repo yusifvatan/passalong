@@ -6,6 +6,10 @@ Approve the connection on your PC. Now you can send files or text in either dire
 
 The current limit is 100 MiB per file.
 
+## Homepage
+
+![Project Screenshot](homepage.png)
+
 ## Where does the data go?
 
 Files and text go directly between the two browsers over an encrypted WebRTC connection. The site doesn't store a copy.
