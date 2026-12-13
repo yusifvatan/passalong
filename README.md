@@ -6,6 +6,8 @@ Approve the connection on your PC. Now you can send files or text in either dire
 
 The current limit is 100 MiB per file.
 
+Live demo - https://passalongg.vercel.app/
+
 ## Homepage
 
 ![Project Screenshot](homepage.png)
